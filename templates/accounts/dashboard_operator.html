@@ -4,10 +4,20 @@
 <div class="card">
   <h1>Shop dashboard</h1>
   <p>Welcome, {{ user.first_name }}. Manage your shop and today's reservations here.</p>
-  <a class="btn" href="{% url 'accounts:profile' %}">View profile</a>
+  <a class="btn" href="{% url 'shops:my_shops' %}">Manage my shops</a>
+  <a class="btn" href="{% url 'reservations:shop_reservations' %}">View reservations</a>
+  <a class="btn ghost" href="{% url 'accounts:profile' %}">View profile</a>
 </div>
 <div class="grid">
-  <section class="card"><h2>Today's reservations</h2><p class="empty">No reservation requests yet.</p></section>
-  <section class="card"><h2>Shop profile and slots</h2><p class="empty">Shop setup and slot availability arrive in the next phase.</p></section>
+  <section class="card">
+    <h2>Today's reservations</h2>
+    <p>Review incoming bookings, confirm slots, or mark washes completed.</p>
+    <a class="btn ghost" href="{% url 'reservations:shop_reservations' %}">Open reservations</a>
+  </section>
+  <section class="card">
+    <h2>Shop profile and slots</h2>
+    <p>Configure your shop hours, capacity, and wash services.</p>
+    <a class="btn ghost" href="{% url 'shops:my_shops' %}">Manage shops</a>
+  </section>
 </div>
 {% endblock %}
