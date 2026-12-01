@@ -26,3 +26,30 @@ Supabase: use the connection details from Project Settings > Database and set `D
 | `/dashboard/customer/` | Vehicle owners only |
 | `/dashboard/operator/` | Shop operators only |
 | `/profile/`, `/profile/edit/` | Logged in (own profile only) |
+
+## Phase 2: Core Feature – Slot Reservation
+
+Vehicle owners search for car wash shops, choose a service, date, and 30-minute time slot, and book a reservation. Shop operators manage their shops and services, and confirm, reject, or complete reservations.
+
+**Validation & Business Rules:**
+- Authenticated access only; records are linked to user accounts and scoped by role.
+- No past dates; bookings must fit within shop opening hours.
+- Enforces slot capacity per shop and prevents overlapping bookings per customer.
+
+### Routes
+
+| URL | Access |
+|---|---|
+| `/shops/find/`, `/reservations/book/<shop_id>/`, `/reservations/mine/` | Vehicle owners |
+| `/shops/mine/`, `/reservations/manage/` | Shop operators |
+
+### Local Setup
+
+```bash
+git clone [https://github.com/JohnCris00/WaShar-Cabusas-JohnCris-G7.git](https://github.com/JohnCris00/WaShar-Cabusas-JohnCris-G7.git)
+cd WaShar-Cabusas-JohnCris-G7
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
