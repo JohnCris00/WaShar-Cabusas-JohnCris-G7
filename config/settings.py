@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -52,6 +53,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # PostgreSQL / Supabase only (no SQLite).
+# PostgreSQL / Supabase for the app; tests use in-memory SQLite (no Supabase needed).
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -63,6 +65,9 @@ DATABASES = {
         "OPTIONS": {"sslmode": os.getenv("DB_SSLMODE", "prefer")},
     }
 }
+
+if "test" in sys.argv:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 
 AUTH_USER_MODEL = "accounts.User"
 
