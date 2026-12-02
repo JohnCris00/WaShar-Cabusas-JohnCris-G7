@@ -46,10 +46,28 @@ Vehicle owners search for car wash shops, choose a service, date, and 30-minute 
 ### Local Setup
 
 ```bash
-git clone [https://github.com/JohnCris00/WaShar-Cabusas-JohnCris-G7.git](https://github.com/JohnCris00/WaShar-Cabusas-JohnCris-G7.git)
+git clone https://github.com/JohnCris00/WaShar-Cabusas-JohnCris-G7.git
 cd WaShar-Cabusas-JohnCris-G7
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
+copy .env.example .env
 python manage.py migrate
 python manage.py runserver
+```
+
+## Phase 3: Hardening
+
+Custom 404, 403 and 500 pages, model validators, `PROTECT` on reservation foreign keys, atomic booking with a row lock on the shop, and automated tests.
+
+### Running the tests
+
+```bash
+python manage.py test
+```
+
+Tests run on an in-memory SQLite database, so they don't touch Supabase and need no `.env` database values. To run only the reservation tests:
+
+```bash
+python manage.py test reservations
+```
