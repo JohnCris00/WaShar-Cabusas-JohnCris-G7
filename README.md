@@ -71,3 +71,23 @@ Tests run on an in-memory SQLite database, so they don't touch Supabase and need
 ```bash
 python manage.py test reservations
 ```
+
+## Deployment
+
+**Live site:** https://washar-cabusas-johncris-g7.onrender.com
+
+The site runs on Render's free plan, so the first load after inactivity can take about a minute.
+
+### Test accounts
+| Role | Username | Password |
+|---|---|---|
+| Vehicle owner | demo_owner | Cabusas 123 |
+| Shop operator | demo_operator | Cabusas 123 |
+
+### Deployment steps
+1. Added `gunicorn` and `whitenoise` to `requirements.txt`, and production settings to `config/settings.py` (static files with WhiteNoise, CSRF trusted origins, HTTPS cookies).
+2. Created a Render Web Service from the `main` branch of this repository.
+3. Build command: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
+4. Start command: `gunicorn config.wsgi:application`
+5. Set these environment variables in Render's Environment tab: `SECRET_KEY`, `DEBUG=False`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE=require` (Supabase PostgreSQL).
+6. Migrations run automatically during each build against the hosted Supabase database.
