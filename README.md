@@ -81,8 +81,8 @@ The site runs on Render's free plan, so the first load after inactivity can take
 ### Test accounts
 | Role | Username | Password |
 |---|---|---|
-| Vehicle owner | demo_customer | (your test password) |
-| Shop operator | demo_operator | (your test password) |
+| Vehicle owner | demo_owner | Cabusas 123 |
+| Shop operator | demo_operator | Cabusas 123 |
 
 ### Deployment steps
 1. Added `gunicorn` and `whitenoise` to `requirements.txt`, and production settings to `config/settings.py` (static files with WhiteNoise, CSRF trusted origins, HTTPS cookies).
